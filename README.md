@@ -28,7 +28,7 @@ You drop `AGENTS.md` into a workspace, plug in your phone, and ask your agent to
 ## Requirements
 
 - A computer with [ADB / platform-tools](https://developer.android.com/tools/releases/platform-tools) installed (or a local `platform-tools` folder)
-- An Android phone with **Developer options** and **USB debugging** enabled
+- An Android phone with **Developer options** and **USB debugging** enabled (or **Wireless debugging** on Android 11+)
 - An AI coding agent that can read files and run shell commands (Antigravity, Claude Code, Codex, OpenCode, etc.). The example run below was done in Google Antigravity.
 - `git`, to clone the repo
 
@@ -40,7 +40,24 @@ You drop `AGENTS.md` into a workspace, plug in your phone, and ask your agent to
    cd android-debloat-agent
    ```
 2. **Enable USB debugging** on the phone: *Settings → About phone → tap Build number 7 times → Developer options → USB debugging*.
-3. **Connect the phone over USB** and accept the "Allow USB debugging" prompt.
+3. **Connect the phone.** Pick one:
+
+   **Option A: USB cable.** Plug it in and accept the "Allow USB debugging" prompt.
+
+   **Option B: Wireless debugging (Android 11+, no cable).** Put the phone and computer on the same Wi-Fi, then:
+   1. On the phone: *Developer options → Wireless debugging → turn on*.
+   2. Tap **Pair device with pairing code**. It shows an IP, a pairing port and a 6-digit code.
+   3. On the computer:
+      ```bash
+      adb pair <ip>:<pairing-port>
+      # enter the 6-digit code when asked
+      ```
+   4. Go back to the main Wireless debugging screen and use the IP and port shown there (this port is different from the pairing port):
+      ```bash
+      adb connect <ip>:<port>
+      ```
+   Keep the screen on while it runs, because a sleeping phone can drop the Wi-Fi connection. The agent pins the device by its serial, which for wireless is `<ip>:<port>`.
+
 4. **Check the connection:**
    ```bash
    adb devices -l
